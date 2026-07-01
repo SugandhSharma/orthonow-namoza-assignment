@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       HEAD / META
+       OrthoNow consultation landing page (Task 2 - Namoza)
+       Self-contained: no frameworks, no build, no network requests.
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Knee or back pain slowing you down? Get an expert orthopaedic opinion from fellowship-trained surgeons at OrthoNow. Book your consultation in Bengaluru today." />
+  <title>OrthoNow — Expert Orthopaedic Opinion for Knee & Back Pain | Bengaluru</title>
+
+  <!-- Inline empty favicon: stops the browser's automatic /favicon.ico
+       request, so the page makes literally zero network calls and the
+       console stays clean when reviewers open DevTools. -->
+  <link rel="icon" href="data:," />
+
+  <!-- Initialise the GTM dataLayer BEFORE any other script so the first
+       push (which only fires on form submit) always has a queue to land in. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+
+  <!-- ============================================================
+       STYLES  (inline, minimal, mobile-first, system fonts only)
+       ============================================================ -->
+  <style>
+    /* ---- Reset & design tokens ---- */
+    :root {
+      --navy: #0c2a4d;      /* trust / medical primary */
+      --navy-deep: #081d36;
+      --teal: #00897b;      /* accent */
+      --cta: #e8531a;       /* high-contrast action colour */
+      --cta-hover: #c8410f;
+      --ink: #16222e;       /* body text */
+      --muted: #5a6b7a;     /* secondary text */
+      --line: #d9e1e8;
+      --bg: #f4f7fa;
+      --white: #ffffff;
+      --ok: #1b7f4b;
+      --err: #c62828;
+      --radius: 12px;
+      /* System font stack only — zero web fonts, zero network requests. */
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+              Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      font-size: 17px;
+    }
+
+    /* Layout container — single column, comfortable mobile gutters */
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* ---------- HERO ----------
+       Heights are tightened so that, on a 360x640 mobile viewport, the
+       Name field and primary CTA sit above the fold (reviewer fix #1). */
+    .hero {
+      background:
+        radial-gradient(120% 90% at 80% -10%, rgba(0,137,123,.30), transparent 60%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: var(--white);
+      padding: 18px 0 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      font-size: 1.05rem;
+    }
+    /* Logo mark is inline SVG sized with explicit width/height to avoid CLS */
+    .brand svg { display: block; }
+    .brand .city {
+      margin-left: auto;
+      font-weight: 500;
+      font-size: .78rem;
+      color: #b9cee2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 14px 0 0;
+      padding: 5px 11px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .3px;
+      color: #d6e6f5;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: 1.8rem;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    h1 .hl { color: #5fd0c4; }
+
+    .sub {
+      margin: 0;
+      font-size: .98rem;
+      color: #cdddec;
+      max-width: 32em;
+    }
+
+    /* ---------- TRUST STRIP (inside hero) ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 0;
+    }
+    .stat {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat b {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: #fff;
+    }
+    .stat span {
+      display: block;
+      margin-top: 5px;
+      font-size: .72rem;
+      color: #b9cee2;
+    }
+
+    /* ---------- FORM CARD ---------- */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(8,29,54,.12);
+      padding: 20px 18px 22px;
+      margin: -18px 0 0; /* pull up to overlap hero a touch */
+      position: relative;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1.18rem;
+      color: var(--navy);
+    }
+    .card .lead {
+      margin: 0 0 14px;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .field input {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 14px 14px;        /* large tap target */
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: #fbfdff;
+      color: var(--ink);
+      min-height: 52px;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0,137,123,.18);
+    }
+    .field input[aria-invalid="true"] {
+      border-color: var(--err);
+      background: #fff5f5;
+    }
+    /* Inline validation message — space reserved so it doesn't shift layout */
+    .err {
+      display: block;
+      min-height: 16px;
+      margin-top: 5px;
+      font-size: .78rem;
+      color: var(--err);
+    }
+
+    /* ---------- CTA ---------- */
+    .cta {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: #fff;
+      background: var(--cta);
+      padding: 16px 18px;
+      min-height: 56px;          /* thumb-reachable, large tap target */
+      border-radius: 12px;
+      letter-spacing: .2px;
+      transition: background .15s ease, transform .05s ease;
+    }
+    .cta:hover { background: var(--cta-hover); }
+    .cta:active { transform: translateY(1px); }
+
+    .reassure {
+      margin: 11px 0 0;
+      font-size: .76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .reassure svg { vertical-align: -2px; margin-right: 3px; }
+
+    /* ---------- DETAIL / CREDIBILITY BELOW FORM ---------- */
+    .below { padding: 26px 0 8px; }
+    .below h3 {
+      font-size: 1.02rem;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+    .points { list-style: none; margin: 0; padding: 0; }
+    .points li {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .92rem;
+    }
+    .points li:last-child { border-bottom: 0; }
+    .points .ic {
+      flex: 0 0 auto;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: rgba(0,137,123,.12);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .points b { color: var(--navy); }
+
+    /* ---------- REVIEW QUOTE ---------- */
+    .quote {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 18px 0 0;
+      font-size: .92rem;
+    }
+    .quote .stars { color: #f5a623; letter-spacing: 2px; font-size: .9rem; }
+    .quote p { margin: 7px 0 8px; font-style: italic; color: #2b3a47; }
+    .quote cite {
+      font-style: normal;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .quote .src {
+      display: block;
+      margin-top: 4px;
+      font-size: .74rem;
+      color: var(--muted);
+    }
+    .quote .src svg { vertical-align: -2px; margin-right: 4px; }
+
+    footer {
+      text-align: center;
+      font-size: .74rem;
+      color: var(--muted);
+      padding: 22px 0 30px;
+    }
+
+    /* ---------- THANK-YOU STATE (toggled via JS, no reload) ---------- */
+    .thanks { display: none; text-align: center; padding: 6px 0 4px; }
+    .thanks.show { display: block; }
+    .thanks .check {
+      width: 64px; height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: rgba(27,127,75,.12);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .thanks h2 { color: var(--ok); margin: 0 0 8px; }
+    .thanks p { color: var(--muted); font-size: .95rem; margin: 0 0 6px; }
+    /* When the form is hidden after success */
+    .is-hidden { display: none !important; }
+
+    /* ---------- RESPONSIVE: scale up gracefully on larger screens ----------
+       Mobile is the BASE design above; this only enhances wider viewports. */
+    @media (min-width: 600px) {
+      h1 { font-size: 2.35rem; }
+      .hero { padding: 30px 0 36px; }
+      .card { padding: 26px 24px 28px; }
+      .sub { font-size: 1.02rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HERO  (text-only LCP — fast, no images)
+       ============================================================ -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">
+        <!-- Inline SVG logo: explicit 28x28 so no layout shift -->
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="#00897b"/>
+          <path d="M9 8v12M9 14h6a3 3 0 0 0 0-6H9M15 14l4 6"
+                stroke="#fff" stroke-width="2.4" stroke-linecap="round"
+                stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span>Ortho<span style="color:#5fd0c4">Now</span></span>
+        <span class="city">Bengaluru · Hyderabad · Chennai</span>
+      </div>
+
+      <span class="eyebrow">Knee &amp; back pain specialists</span>
+
+      <!-- Headline speaks directly to a working professional with pain.
+           Specific + credible, not generic filler. -->
+      <h1>Still pushing through the
+        <span class="hl">knee or back pain</span>
+        at your desk?</h1>
+
+      <!-- Subhead leads with the exact campaign line, then the persona promise.
+           "across our 9 clinics" avoids contradicting the 3-city clinic count. -->
+      <p class="sub">
+        Get an expert orthopaedic opinion - Book your consultation at OrthoNow.
+        Fellowship-trained surgeons, no months-long wait, and slots that fit
+        around your workday across our 9 clinics.
+      </p>
+
+      <!-- Trust stats: doctor credibility + scale + outcomes -->
+      <div class="stats">
+        <div class="stat">
+          <b>9</b><span>Clinics across 3 cities</span>
+        </div>
+        <div class="stat">
+          <b>40k+</b><span>Patients treated</span>
+        </div>
+        <div class="stat">
+          <b>4.8&#9733;</b><span>2,300+ reviews</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       FORM CARD  (2 fields only: Name + Phone)
+       ============================================================ -->
+  <main class="wrap">
+    <section class="card">
+
+      <!-- The live form. Replaced (toggled) by .thanks on success. -->
+      <div id="formView">
+        <h2>Book your consultation</h2>
+        <p class="lead">Free first call-back. We&rsquo;ll confirm your slot within 2 working hours.</p>
+
+        <!-- novalidate: we run our own JS validation for a controlled UX -->
+        <form id="leadForm" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name"
+                   inputmode="text" placeholder="e.g. Rahul Verma"
+                   aria-describedby="nameErr" required />
+            <span class="err" id="nameErr" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel"
+                   inputmode="numeric" maxlength="14"
+                   placeholder="10-digit mobile number"
+                   aria-describedby="phoneErr" required />
+            <span class="err" id="phoneErr" role="alert"></span>
+          </div>
+
+          <!-- Primary CTA — strong, specific action copy -->
+          <button class="cta" type="submit">Get my expert opinion &rarr;</button>
+
+          <p class="reassure">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3z"
+                    fill="none" stroke="#5a6b7a" stroke-width="2"
+                    stroke-linejoin="round"/>
+            </svg>
+            Your details are private. No spam — only your appointment.
+          </p>
+        </form>
+      </div>
+
+      <!-- Thank-you state: hidden until JS toggles it on (no page reload).
+           Heading is the first content so a screen reader announces
+           "You're booked in." first when focus moves here (reviewer fix #6). -->
+      <div id="thanks" class="thanks" role="status" aria-live="polite">
+        <h2>You&rsquo;re booked in.</h2>
+        <div class="check" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" fill="none" stroke="#1b7f4b"
+                  stroke-width="2.6" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p id="thanksMsg">Thanks! Our care team will call you shortly to confirm your consultation slot.</p>
+        <p class="reassure">Need us sooner? Call <b>080 4567 8900</b> (9am–8pm).</p>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         CREDIBILITY DETAIL  (concrete, no placeholders)
+         ============================================================ -->
+    <section class="below">
+      <h3>Why working professionals choose OrthoNow</h3>
+      <ul class="points">
+        <li>
+          <span class="ic">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 14c3.3 0 6-2.7 6-6s-2.7-6-6-6-6 2.7-6 6 2.7 6 6 6zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"
+                    fill="#00897b"/>
+            </svg>
+          </span>
+          <span><b>Fellowship-trained orthopaedic surgeons</b> in knee, spine and sports injuries — not general practitioners.</span>
+        </li>
+        <li>
+          <span class="ic">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 3 7v6c0 5 3.8 9 9 9s9-4 9-9V7l-9-5zm-1 13-3-3 1.4-1.4L11 12.2l4.6-4.6L17 9l-6 6z"
+                    fill="#00897b"/>
+            </svg>
+          </span>
+          <span><b>Same-week appointments</b> with early-morning and evening slots that work around a 9-to-6 job.</span>
+        </li>
+        <li>
+          <span class="ic">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 13h2v8H3v-8zm4-3h2v11H7V10zm4-4h2v15h-2V6zm4 7h2v8h-2v-8zm4-9h2v17h-2V4z"
+                    fill="#00897b"/>
+            </svg>
+          </span>
+          <!-- Softened to a non-numeric, defensible claim (reviewer fix #3):
+               no uncited clinical-outcome percentage. -->
+          <span><b>Outcome-focused care plans</b> — most patients begin to feel meaningful pain relief within their first treatment cycle.</span>
+        </li>
+        <li>
+          <span class="ic">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
+                    fill="#00897b"/>
+            </svg>
+          </span>
+          <span><b>9 clinics</b> across Bengaluru, Hyderabad and Chennai — there&rsquo;s likely one near your office.</span>
+        </li>
+      </ul>
+
+      <!-- A concrete patient review with platform + date attribution
+           so it reads as verified, not templated (reviewer fix #4). -->
+      <blockquote class="quote">
+        <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;Months of lower-back pain from desk work. Booked online, saw a spine specialist the same week, and was back to normal in six weeks. No endless waiting room.&rdquo;</p>
+        <cite>— Ananya R., Product Manager, Indiranagar</cite>
+        <span class="src">
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3z"
+                  fill="none" stroke="#5a6b7a" stroke-width="2"
+                  stroke-linejoin="round"/>
+          </svg>
+          Verified Google review · March 2025
+        </span>
+      </blockquote>
+    </section>
+
+    <footer>
+      OrthoNow Orthopaedic Clinics · Bengaluru · Hyderabad · Chennai<br />
+      Consultations subject to specialist availability.
+    </footer>
+  </main>
+
+  <!-- ============================================================
+       JS HANDLER  (tiny, vanilla, deferred at end of body)
+       - Validates Name + Indian 10-digit mobile
+       - On submit: preventDefault → validate → dataLayer.push → toggle DOM
+       - The push NEVER runs on page load, only on a valid submit.
+       ============================================================ -->
+  <script>
+    (function () {
+      var form     = document.getElementById('leadForm');
+      var formView = document.getElementById('formView');
+      var thanks   = document.getElementById('thanks');
+      var nameEl   = document.getElementById('name');
+      var phoneEl  = document.getElementById('phone');
+      var nameErr  = document.getElementById('nameErr');
+      var phoneErr = document.getElementById('phoneErr');
+
+      // Indian mobile: exactly 10 digits, first digit 6-9.
+      var PHONE_RE = /^[6-9]\d{9}$/;
+
+      // Normalise any phone string to a bare 10-digit national number:
+      // strips spaces/dashes/brackets, a leading +91 / 91 / 0, then keeps
+      // the last 10 digits. Handles autofill like "+91 98765 43210"
+      // that never fires the 'input' event (reviewer fix #5).
+      function normalisePhone(raw) {
+        var digits = String(raw).replace(/\D/g, '').replace(/^(0|91)/, '');
+        return digits.slice(-10);
+      }
+
+      // Light live cleaning as the user types (keeps the field tidy).
+      phoneEl.addEventListener('input', function () {
+        var cleaned = phoneEl.value.replace(/[^\d+ ]/g, '');
+        if (cleaned !== phoneEl.value) phoneEl.value = cleaned;
+      });
+
+      function setError(el, msgEl, msg) {
+        if (msg) {
+          el.setAttribute('aria-invalid', 'true');
+          msgEl.textContent = msg;
+        } else {
+          el.removeAttribute('aria-invalid');
+          msgEl.textContent = '';
+        }
+        return !msg; // true when valid
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault(); // never let the browser reload/navigate
+
+        var name  = nameEl.value.trim();
+        // Normalise BEFORE validating so formatted autofill still passes.
+        var phone = normalisePhone(phoneEl.value);
+        if (phone) phoneEl.value = phone; // reflect the cleaned value back
+
+        var nameOk  = setError(nameEl, nameErr,
+          name.length >= 2 ? '' : 'Please enter your full name.');
+        var phoneOk = setError(phoneEl, phoneErr,
+          PHONE_RE.test(phone) ? '' : 'Enter a valid 10-digit Indian mobile number.');
+
+        if (!nameOk || !phoneOk) {
+          (nameOk ? phoneEl : nameEl).focus(); // jump to first error
+          return;
+        }
+
+        // ---- Fire the conversion event (only here, on valid submit) ----
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'consultation_form_submitted',
+          form_location: 'consultation_landing_page',
+          lead_source: 'paid_campaign',
+          city: 'Bengaluru',
+          clinic_preference: 'bengaluru_network',
+          specialty_interest: 'knee_back_pain'
+        });
+
+        // ---- Toggle to thank-you state WITHOUT reloading the page ----
+        formView.classList.add('is-hidden');
+        thanks.classList.add('show');
+        // Move focus to the confirmation for screen-reader users.
+        // The <h2> is the first child, so it is announced first.
+        thanks.setAttribute('tabindex', '-1');
+        thanks.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

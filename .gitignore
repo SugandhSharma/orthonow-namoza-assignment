@@ -1,0 +1,11 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Playwright MCP scratch output (QA snapshots/logs, not deliverables)
+.playwright-mcp/
+
+# Local dev
+node_modules/
+*.log
