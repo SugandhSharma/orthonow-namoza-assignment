@@ -25,7 +25,6 @@ namoza-orthonow-assignment/
 │   ├── index.html                   ← Task 2 deliverable (single self-contained file)
 │   └── PAGESPEED.md                 ← how the 90+ mobile score is achieved + screenshot
 ├── task-03-integration-design.md    ← Task 3
-├── LOOM-SCRIPT.md                   ← 8-minute walkthrough script
 ├── index.html                       ← GitHub Pages redirect only → task-02-landing-page/ (NOT a deliverable)
 └── .nojekyll                        ← serves files as-is on GitHub Pages
 ```
@@ -109,5 +108,5 @@ dimensions on all SVGs to keep **CLS ≈ 0**, and ~5 KB of deferred vanilla JS. 
 - [x] Task 2 — single self-contained HTML file, live-verified dataLayer push
 - [ ] Task 2 — **PageSpeed mobile 90+ screenshot** (deploy to GitHub Pages, run PageSpeed, save `pagespeed-mobile.png`)
 - [x] Task 3 — written answer (394 words, within 300–400)
-- [ ] **Loom** (max 8 min) — script in `LOOM-SCRIPT.md`
+- [ ] **Loom** (max 8 min) — GTM schema (2 min) → live dataLayer console demo (3 min) → integration (3 min)
 - [ ] Email repo + Loom links to **naman@namoza.com**, subject: `Developer Assignment - Sugandh Sharma`, cc access to **himanshu@namoza.com**
